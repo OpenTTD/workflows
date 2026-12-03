@@ -31,15 +31,23 @@ jobs:
 
         echo "build_nightly=${BUILD_NIGHTLY}" >> $GITHUB_OUTPUT
 
+    - name: Decode the GitHub App Private Key
+      if: steps.new_commit.outputs.build_nightly != '0'
+      id: decode
+      run: |
+        private_key=$(echo "${{ secrets.DEPLOYMENT_APP_PRIVATE_KEY }}" | base64 -d | awk 'BEGIN {ORS="\\n"} {print}' | head -c -2) &> /dev/null
+        echo "::add-mask::$private_key"
+        echo "private-key=$private_key" >> "$GITHUB_OUTPUT"
+
     - name: Generate access token
       if: steps.new_commit.outputs.build_nightly != '0'
       id: generate_token
-      uses: tibdex/github-app-token@v2
+      uses: actions/create-github-app-token@v3
       with:
-        app_id: ${{ secrets.DEPLOYMENT_APP_ID }}
-        private_key: ${{ secrets.DEPLOYMENT_APP_PRIVATE_KEY }}
-        installation_retrieval_mode: "repository"
-        installation_retrieval_payload: "OpenTTD/OpenTTD"
+        client-id: ${{ secrets.DEPLOYMENT_APP_CLIENT_ID }}
+        private-key: ${{ steps.decode.outputs.private-key }}
+        repositories: |
+          OpenTTD/OpenTTD
 
     - name: Trigger 'Build nightly'
       if: steps.new_commit.outputs.build_nightly != '0'

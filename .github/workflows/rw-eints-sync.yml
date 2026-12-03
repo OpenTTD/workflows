@@ -24,11 +24,11 @@ on:
         default: https://translator.openttd.org
         type: string
     secrets:
-      EINTS_APP_ID:
-        description: The app ID for accessing eints
+      EINTS_APP_CLIENT_ID:
+        description: The client ID for accessing eints
         required: true
       EINTS_APP_PRIVATE_KEY:
-        description: The private key for accessing eints
+        description: The private key for accessing eints (Base64 encoded)
         required: true
       TRANSLATORS_PASSWORD:
         description: The password for accessing eints
@@ -45,14 +45,21 @@ jobs:
       with:
         repository: OpenTTD/eints
 
+    - name: Decode the GitHub App Private Key
+      id: decode
+      run: |
+        private_key=$(echo "${{ secrets.EINTS_APP_PRIVATE_KEY }}" | base64 -d | awk 'BEGIN {ORS="\\n"} {print}' | head -c -2) &> /dev/null
+        echo "::add-mask::$private_key"
+        echo "private-key=$private_key" >> "$GITHUB_OUTPUT"
+
     - name: Generate access token
       id: generate_token
-      uses: tibdex/github-app-token@v2
+      uses: actions/create-github-app-token@v3
       with:
-        app_id: ${{ secrets.EINTS_APP_ID }}
-        private_key: ${{ secrets.EINTS_APP_PRIVATE_KEY }}
-        installation_retrieval_mode: "repository"
-        installation_retrieval_payload: ${{ inputs.repository }}
+        client-id: ${{ secrets.EINTS_APP_CLIENT_ID }}
+        private-key: ${{ steps.decode.outputs.private-key }}
+        repositories: |
+          ${{ inputs.repository }}
 
     - name: Checkout repository
       uses: actions/checkout@v7
