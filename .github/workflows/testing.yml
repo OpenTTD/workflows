@@ -15,13 +15,13 @@ concurrency:
 jobs:
   flake8:
     name: Flake8
-    uses: OpenTTD/actions/.github/workflows/rw-py-flake8.yml@v7
+    uses: OpenTTD/actions/.github/workflows/rw-py-flake8.yml@v8
     with:
       python-path: cdn/cdn_generator
 
   black:
     name: Black
-    uses: OpenTTD/actions/.github/workflows/rw-py-black.yml@v7
+    uses: OpenTTD/actions/.github/workflows/rw-py-black.yml@v8
     with:
       python-path: cdn/cdn_generator
       python-version: 3.11
@@ -50,4 +50,4 @@ jobs:
     - flake8
     - black
 
-    uses: OpenTTD/actions/.github/workflows/rw-annotation-check.yml@v7
+    uses: OpenTTD/actions/.github/workflows/rw-annotation-check.yml@v8
