@@ -10,7 +10,7 @@ jobs:
     name: Sandbox (preview)
     uses: ./.github/workflows/rw-eints-sync.yml
     secrets:
-      EINTS_APP_ID: ${{ secrets.EINTS_APP_ID }}
+      EINTS_APP_CLIENT_ID: ${{ secrets.EINTS_APP_CLIENT_ID }}
       EINTS_APP_PRIVATE_KEY: ${{ secrets.EINTS_APP_PRIVATE_KEY }}
       TRANSLATORS_PASSWORD: ${{ secrets.TRANSLATORS_PREVIEW }}
     with:
@@ -24,7 +24,7 @@ jobs:
     name: OpenTTD
     uses: ./.github/workflows/rw-eints-sync.yml
     secrets:
-      EINTS_APP_ID: ${{ secrets.EINTS_APP_ID }}
+      EINTS_APP_CLIENT_ID: ${{ secrets.EINTS_APP_CLIENT_ID }}
       EINTS_APP_PRIVATE_KEY: ${{ secrets.EINTS_APP_PRIVATE_KEY }}
       TRANSLATORS_PASSWORD: ${{ secrets.TRANSLATORS_PROD }}
     with:
@@ -41,7 +41,7 @@ jobs:
     name: OpenGFX
     uses: ./.github/workflows/rw-eints-sync.yml
     secrets:
-      EINTS_APP_ID: ${{ secrets.EINTS_APP_ID }}
+      EINTS_APP_CLIENT_ID: ${{ secrets.EINTS_APP_CLIENT_ID }}
       EINTS_APP_PRIVATE_KEY: ${{ secrets.EINTS_APP_PRIVATE_KEY }}
       TRANSLATORS_PASSWORD: ${{ secrets.TRANSLATORS_PROD }}
     with:
@@ -58,7 +58,7 @@ jobs:
     name: OpenGFX2
     uses: ./.github/workflows/rw-eints-sync.yml
     secrets:
-      EINTS_APP_ID: ${{ secrets.EINTS_APP_ID }}
+      EINTS_APP_CLIENT_ID: ${{ secrets.EINTS_APP_CLIENT_ID }}
       EINTS_APP_PRIVATE_KEY: ${{ secrets.EINTS_APP_PRIVATE_KEY }}
       TRANSLATORS_PASSWORD: ${{ secrets.TRANSLATORS_PROD }}
     with:
@@ -75,7 +75,7 @@ jobs:
     name: OpenSFX
     uses: ./.github/workflows/rw-eints-sync.yml
     secrets:
-      EINTS_APP_ID: ${{ secrets.EINTS_APP_ID }}
+      EINTS_APP_CLIENT_ID: ${{ secrets.EINTS_APP_CLIENT_ID }}
       EINTS_APP_PRIVATE_KEY: ${{ secrets.EINTS_APP_PRIVATE_KEY }}
       TRANSLATORS_PASSWORD: ${{ secrets.TRANSLATORS_PROD }}
     with:
@@ -92,7 +92,7 @@ jobs:
     name: OpenMSX
     uses: ./.github/workflows/rw-eints-sync.yml
     secrets:
-      EINTS_APP_ID: ${{ secrets.EINTS_APP_ID }}
+      EINTS_APP_CLIENT_ID: ${{ secrets.EINTS_APP_CLIENT_ID }}
       EINTS_APP_PRIVATE_KEY: ${{ secrets.EINTS_APP_PRIVATE_KEY }}
       TRANSLATORS_PASSWORD: ${{ secrets.TRANSLATORS_PROD }}
     with:
@@ -109,7 +109,7 @@ jobs:
     name: AppStore
     uses: ./.github/workflows/rw-eints-sync.yml
     secrets:
-      EINTS_APP_ID: ${{ secrets.EINTS_APP_ID }}
+      EINTS_APP_CLIENT_ID: ${{ secrets.EINTS_APP_CLIENT_ID }}
       EINTS_APP_PRIVATE_KEY: ${{ secrets.EINTS_APP_PRIVATE_KEY }}
       TRANSLATORS_PASSWORD: ${{ secrets.TRANSLATORS_PROD }}
     with:
