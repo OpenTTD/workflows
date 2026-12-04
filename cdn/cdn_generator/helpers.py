@@ -47,6 +47,15 @@ def list_folder(prefix, is_version_folder=False):
 
     files = {f: files[f] for f in sorted(files.keys(), key=lambda s: s.lower())}
     if is_version_folder:
+        # Version should always begin with a digit. However if by mistake it does not let's hide it here.
+        raw_folders = folders
+        folders = []
+        for folder in raw_folders:
+            try:
+                version_sort(folder)
+                folders.append(folder)
+            except ValueError:
+                print(f"Version folder '{folder}' does not validate, ignoring")
         folders.sort(key=version_sort)
     else:
         folders.sort()
